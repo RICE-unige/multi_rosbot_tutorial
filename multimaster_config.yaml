@@ -1,0 +1,14 @@
+# Multimaster topic synchronization configuration
+
+# Topics to synchronize across robots
+# Use regex patterns (e.g., /robot_name/.* for all topics in a namespace)
+sync_topics:
+  - /rosbot_1/.*
+  - /rosbot_2/.*
+  - /tf
+  - /tf_static
+
+# Topics to ignore (will not be synchronized)
+ignore_topics:
+  - /rosout.*
+  - /diagnostics.*

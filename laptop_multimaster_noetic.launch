@@ -1,0 +1,48 @@
+<launch>
+  <!-- Laptop IP configuration -->
+  <arg name="robot_hosts" default="['100.100.248.6', '100.115.172.89', '100.65.221.96', '100.79.73.68', '100.115.67.26', '100.71.108.114']" />
+  
+  <!-- Master Discovery Node -->
+  <node name="master_discovery" pkg="fkie_master_discovery" type="master_discovery" output="screen">
+    <param name="send_mcast" value="false"/>
+    <param name="listen_mcast" value="false"/>
+    <rosparam param="robot_hosts" subst_value="true">$(arg robot_hosts)</rosparam>
+    <param name="heartbeat_hz" value="0.5"/>
+    <param name="robot_hosts_lookup" value="false"/>
+  </node>
+  
+  <!-- Master Sync Node -->
+  <node name="master_sync" pkg="fkie_master_sync" type="master_sync" output="screen">
+    <!-- Basic settings -->
+    <param name="resync_on_reconnect" value="True" />
+    <param name="resync_on_reconnect_timeout" value="0" />
+    <param name="check_host" value="True" />
+
+    <!-- Load sync and ignore topics from configuration file -->
+    <rosparam command="load" file="$(dirname)/laptop_sync_config.yaml"/>
+
+    <!-- Default ignores -->
+    <rosparam param="do_not_sync">[]</rosparam>
+    <rosparam param="ignore_hosts">[]</rosparam>
+    <rosparam param="sync_hosts">[]</rosparam>
+    <rosparam param="ignore_nodes">[]</rosparam>
+    <rosparam param="sync_nodes">[]</rosparam>
+    <rosparam param="ignore_publishers">[]</rosparam>
+    <rosparam param="ignore_subscribers">[]</rosparam>
+    <rosparam param="ignore_services">[]</rosparam>
+    <rosparam param="sync_services">[]</rosparam>
+    <rosparam param="ignore_type">[]</rosparam>
+
+    <!-- Other settings -->
+    <param name="sync_topics_on_demand" value="False" />
+    <param name="sync_remote_nodes" value="False" />
+  </node>
+  
+  <!-- Add your custom nodes here -->
+  <!-- Example: goal converter node -->
+  <!-- <node pkg="multi_rosbot" type="goal_converter.py" name="goal_converter" output="screen"></node> -->
+  
+  <!-- Example: static transforms between robot frames -->
+  <!-- <node pkg="tf" type="static_transform_publisher" name="world_to_rosbot_1_map" args="0 0 0.0 0 0 0 1 map rosbot_1/map 100" /> -->
+  
+</launch>

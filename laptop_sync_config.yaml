@@ -1,0 +1,50 @@
+# Laptop multimaster topic synchronization configuration
+
+# Topics to synchronize from/to robots
+sync_topics:
+  - /tf
+  - /tf_static
+  - /corrected_map
+  - /map
+  - /map_metadata
+  # Robot 1 topics
+  - /rosbot_1/cmd_vel
+  - /rosbot_1/scan
+  - /rosbot_1/odom
+  - /rosbot_1/map
+  - /rosbot_1/camera/rgb/image_raw/compressed
+  - /rosbot_1/move_base_simple/goal
+  - /rosbot_1/move_base/TebLocalPlannerROS/local_plan
+  - /rosbot_1/move_base/TebLocalPlannerROS/global_plan
+  - /rosbot_1/move_base/cancel
+  - /rosbot_1/move_base/status
+  # Robot 2 topics
+  - /rosbot_2/cmd_vel
+  - /rosbot_2/scan
+  - /rosbot_2/odom
+  - /rosbot_2/map
+  - /rosbot_2/camera/rgb/image_raw/compressed
+  - /rosbot_2/move_base_simple/goal
+  - /rosbot_2/move_base/TebLocalPlannerROS/local_plan
+  - /rosbot_2/move_base/TebLocalPlannerROS/global_plan
+  - /rosbot_2/move_base/cancel
+  - /rosbot_2/move_base/status
+  # Robot 3 topics
+  - /rosbot_3/cmd_vel
+  - /rosbot_3/scan
+  - /rosbot_3/odom
+  - /rosbot_3/map
+  - /rosbot_3/camera/rgb/image_raw/compressed
+  - /rosbot_3/move_base_simple/goal
+  - /rosbot_3/move_base/TebLocalPlannerROS/local_plan
+  - /rosbot_3/move_base/TebLocalPlannerROS/global_plan
+  - /rosbot_3/move_base/cancel
+  - /rosbot_3/move_base/status
+
+# Topics to ignore (will not be synchronized)
+ignore_topics:
+  - /master_discovery/*
+  - /master_sync/*
+  - /rosout
+  - /rosout_agg
+  - /zeroconf/*

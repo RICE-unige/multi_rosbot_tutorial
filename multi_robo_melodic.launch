@@ -1,0 +1,38 @@
+<launch>
+  <!-- Define the namespace using an argument -->
+  <arg name="robot_name" default="rosbot_1" />
+  <arg name="rosbot_pro" default="false" />
+  <arg name="use_gazebo" default="false" />
+  
+  <!-- Multimaster Configuration -->
+  <arg name="enable_multimaster" default="true" />
+  <arg name="robot_hosts" default="['100.100.248.6', '100.115.172.89', '100.65.221.96', '100.79.73.68']" />
+  <arg name="multimaster_config" default="$(find-pkg-share)/multimaster_config.yaml" />
+  
+  <!-- Master Discovery for Multimaster -->
+  <group if="$(arg enable_multimaster)">
+    <node name="master_discovery" pkg="master_discovery_fkie" type="master_discovery" output="screen">
+      <param name="send_mcast" value="false"/>
+      <param name="listen_mcast" value="false"/>
+      <rosparam param="robot_hosts" subst_value="true">$(arg robot_hosts)</rosparam>
+      <param name="heartbeat_hz" value="0.5"/>
+      <param name="robot_hosts_lookup" value="false"/>
+    </node>
+    
+    <!-- Master Sync for Multimaster -->
+    <node name="master_sync" pkg="master_sync_fkie" type="master_sync" output="screen">
+      <!-- Load sync and ignore topics from configuration file -->
+      <rosparam command="load" file="$(dirname)/multimaster_config.yaml"/>
+    </node>
+  </group>
+
+  <!-- Create a group with the namespace -->
+  <group ns="$(arg robot_name)">
+    <!-- Include the main launch file -->
+    <include file="$(find tutorial_pkg)/launch/all.launch">
+      <arg name="rosbot_pro" value="$(arg rosbot_pro)" />
+      <arg name="use_gazebo" value="$(arg use_gazebo)" />
+    </include>
+  </group>
+
+</launch>
